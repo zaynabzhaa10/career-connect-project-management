@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>WBS CareerConnect</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-pink-50 text-gray-800 min-h-screen p-6">
+  <div class="max-w-3xl mx-auto">
+    <h1 class="text-3xl font-bold text-center text-pink-700 mb-6">📋 WBS Proyek CareerConnect</h1>
+    
+    <!-- Progress Bar -->
+    <div class="mb-6">
+      <div class="w-full bg-pink-200 rounded-full h-6 shadow-inner">
+        <div id="progress" class="bg-pink-500 h-6 rounded-full text-xs flex items-center justify-center text-white font-bold transition-all duration-300" style="width: 0%">0%</div>
+      </div>
+    </div>
+
+    <!-- WBS Checklist -->
+    <div class="space-y-6">
+
+      <!-- 1. Perencanaan -->
+      <div class="bg-pink-100 p-4 rounded-2xl shadow">
+        <h2 class="text-xl font-semibold text-pink-700 mb-2">1️⃣ Perencanaan (1 – 14 Februari 2026)</h2>
+        <p class="text-sm text-gray-700 italic mb-2">Durasi: 2 minggu — Output: Dokumen analisis kebutuhan & rancangan awal sistem</p>
+        <ul class="space-y-2">
+          <li><label><input type="checkbox" class="task" data-step="1"> Analisis kebutuhan sistem</label></li>
+          <li><label><input type="checkbox" class="task" data-step="1"> Studi kompetitor & benchmark</label></li>
+          <li><label><input type="checkbox" class="task" data-step="1"> Penyusunan dokumentasi teknis proyek</label></li>
+        </ul>
+      </div>
+
+      <!-- 2. Desain UI/UX -->
+      <div class="bg-purple-100 p-4 rounded-2xl shadow">
+        <h2 class="text-xl font-semibold text-purple-700 mb-2">2️⃣ Desain UI/UX (15 – 28 Februari 2026)</h2>
+        <p class="text-sm text-gray-700 italic mb-2">Durasi: 2 minggu — Output: Desain UI/UX dan prototype siap dikembangkan</p>
+        <ul class="space-y-2">
+          <li><label><input type="checkbox" class="task" data-step="2"> Pembuatan wireframe & layout halaman</label></li>
+          <li><label><input type="checkbox" class="task" data-step="2"> Desain antarmuka dan elemen visual</label></li>
+          <li><label><input type="checkbox" class="task" data-step="2"> Pembuatan prototype interaktif untuk uji UX</label></li>
+        </ul>
+      </div>
+
+      <!-- 3. Pengembangan Frontend -->
+      <div class="bg-blue-100 p-4 rounded-2xl shadow">
+        <h2 class="text-xl font-semibold text-blue-700 mb-2">3️⃣ Pengembangan Frontend (1 – 21 Maret 2026)</h2>
+        <p class="text-sm text-gray-700 italic mb-2">Durasi: 3 minggu — Output: Halaman frontend berfungsi dengan baik</p>
+        <ul class="space-y-2">
+          <li><label><input type="checkbox" class="task" data-step="3"> Implementasi tampilan halaman utama</label></li>
+          <li><label><input type="checkbox" class="task" data-step="3"> Pembuatan dashboard & komponen interaktif</label></li>
+          <li><label><input type="checkbox" class="task" data-step="3"> Penerapan responsive design</label></li>
+        </ul>
+      </div>
+
+      <!-- 4. Pengembangan Backend -->
+      <div class="bg-green-100 p-4 rounded-2xl shadow">
+        <h2 class="text-xl font-semibold text-green-700 mb-2">4️⃣ Pengembangan Backend (22 Maret – 11 April 2026)</h2>
+        <p class="text-sm text-gray-700 italic mb-2">Durasi: 3 minggu — Output: Backend berfungsi dan terhubung ke frontend</p>
+        <ul class="space-y-2">
+          <li><label><input type="checkbox" class="task" data-step="4"> Pengembangan REST API menggunakan Laravel</label></li>
+          <li><label><input type="checkbox" class="task" data-step="4"> Implementasi autentikasi & notifikasi</label></li>
+          <li><label><input type="checkbox" class="task" data-step="4"> Integrasi backend dengan database</label></li>
+        </ul>
+      </div>
+
+      <!-- 5. Database & Hosting -->
+      <div class="bg-yellow-100 p-4 rounded-2xl shadow">
+        <h2 class="text-xl font-semibold text-yellow-700 mb-2">5️⃣ Database & Hosting (12 – 18 April 2026)</h2>
+        <p class="text-sm text-gray-700 italic mb-2">Durasi: 1 minggu — Output: Database terpasang dan sistem online</p>
+        <ul class="space-y-2">
+          <li><label><input type="checkbox" class="task" data-step="5"> Desain & normalisasi database MySQL</label></li>
+          <li><label><input type="checkbox" class="task" data-step="5"> Implementasi database & koneksi sistem</label></li>
+          <li><label><input type="checkbox" class="task" data-step="5"> Deployment ke VPS/Cloud hosting</label></li>
+        </ul>
+      </div>
+
+      <!-- 6. Testing & QA -->
+      <div class="bg-red-100 p-4 rounded-2xl shadow">
+        <h2 class="text-xl font-semibold text-red-700 mb-2">6️⃣ Testing & Quality Assurance (19 – 25 April 2026)</h2>
+        <p class="text-sm text-gray-700 italic mb-2">Durasi: 1 minggu — Output: Sistem lolos uji kualitas & siap digunakan</p>
+        <ul class="space-y-2">
+          <li><label><input type="checkbox" class="task" data-step="6"> Pelaksanaan unit testing</label></li>
+          <li><label><input type="checkbox" class="task" data-step="6"> Debugging hasil pengujian</label></li>
+          <li><label><input type="checkbox" class="task" data-step="6"> User Acceptance Test (UAT)</label></li>
+        </ul>
+      </div>
+
+      <!-- 7. Manajemen Proyek & Evaluasi -->
+      <div class="bg-orange-100 p-4 rounded-2xl shadow">
+        <h2 class="text-xl font-semibold text-orange-700 mb-2">7️⃣ Manajemen Proyek & Evaluasi (26 – 30 April 2026)</h2>
+        <p class="text-sm text-gray-700 italic mb-2">Durasi: 1 minggu — Output: Laporan akhir & dokumentasi proyek</p>
+        <ul class="space-y-2">
+          <li><label><input type="checkbox" class="task" data-step="7"> Koordinasi tim & evaluasi sprint</label></li>
+          <li><label><input type="checkbox" class="task" data-step="7"> Penyusunan laporan akhir proyek</label></li>
+          <li><label><input type="checkbox" class="task" data-step="7"> Dokumentasi hasil dan deliverables</label></li>
+        </ul>
+      </div>
+
+      <!-- 8. Pemeliharaan Sistem -->
+      <div class="bg-gray-100 p-4 rounded-2xl shadow">
+        <h2 class="text-xl font-semibold text-gray-700 mb-2">8️⃣ Pemeliharaan Sistem (Mei – Juli 2026)</h2>
+        <p class="text-sm text-gray-700 italic mb-2">Durasi: 3 bulan — Output: Sistem stabil & mendapat pembaruan rutin</p>
+        <ul class="space-y-2">
+          <li><label><input type="checkbox" class="task" data-step="8"> Monitoring performa sistem</label></li>
+          <li><label><input type="checkbox" class="task" data-step="8"> Dukungan teknis & perbaikan minor</label></li>
+          <li><label><input type="checkbox" class="task" data-step="8"> Update fitur & optimasi berkala</label></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const tasks = document.querySelectorAll('.task');
+    const progress = document.getElementById('progress');
+
+    function updateProgress() {
+      const checked = document.querySelectorAll('.task:checked').length;
+      const total = tasks.length;
+      const percent = Math.round((checked / total) * 100);
+      progress.style.width = percent + "%";
+      progress.textContent = percent + "%";
+
+      const status = Array.from(tasks).map(task => task.checked);
+      localStorage.setItem("wbsStatus", JSON.stringify(status));
+      validateSteps();
+    }
+
+    function validateSteps() {
+      const steps = [...new Set(Array.from(tasks).map(t => t.dataset.step))];
+      steps.forEach(step => {
+        const stepTasks = Array.from(tasks).filter(t => t.dataset.step === step);
+        const allChecked = stepTasks.every(t => t.checked);
+        const nextStep = String(Number(step) + 1);
+        const nextTasks = Array.from(tasks).filter(t => t.dataset.step === nextStep);
+        nextTasks.forEach(t => t.disabled = !allChecked);
+      });
+    }
+
+    window.addEventListener("load", () => {
+      const saved = JSON.parse(localStorage.getItem("wbsStatus")) || [];
+      tasks.forEach((task, i) => task.checked = saved[i] || false);
+      updateProgress();
+    });
+
+    tasks.forEach(task => task.addEventListener('change', updateProgress));
+  </script>
+</body>
+</html>
