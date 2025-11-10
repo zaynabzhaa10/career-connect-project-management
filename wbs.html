@@ -1,149 +1,249 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>WBS CareerConnect</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CareerConnect - WBS Progress Tracker</title>
   <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .task-disabled {
+      opacity: 0.5;
+      pointer-events: none;
+      filter: grayscale(100%);
+    }
+    .progress-bar {
+      transition: width 0.3s ease-in-out;
+    }
+
+    /* 🎨 Warna tema ungu sesuai logo */
+    .task-completed {
+      background: linear-gradient(135deg, #B9A7F0, #8A6FE8);
+      color: #fff;
+    }
+    .task-active {
+      background: linear-gradient(135deg, #8A6FE8, #6C4EE3);
+      color: #fff;
+    }
+    .task-locked {
+      background: linear-gradient(135deg, #a8a8a8, #6b7280);
+      color: #fff;
+    }
+
+    .line-through {
+      text-decoration: line-through;
+      opacity: 0.8;
+    }
+  </style>
 </head>
-<body class="bg-pink-50 text-gray-800 min-h-screen p-6">
-  <div class="max-w-3xl mx-auto">
-    <h1 class="text-3xl font-bold text-center text-pink-700 mb-6">📋 WBS Proyek CareerConnect</h1>
+
+<body class="bg-gray-100 min-h-screen font-sans">
+  <div class="container mx-auto px-4 py-8">
     
-    <!-- Progress Bar -->
-    <div class="mb-6">
-      <div class="w-full bg-pink-200 rounded-full h-6 shadow-inner">
-        <div id="progress" class="bg-pink-500 h-6 rounded-full text-xs flex items-center justify-center text-white font-bold transition-all duration-300" style="width: 0%">0%</div>
+    <!-- Header -->
+    <div class="bg-white rounded-lg shadow-xl p-6 mb-8">
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+        <img src="path.png" alt="Logo CareerConnect" class="w-16 h-16 object-contain" />
+        <div class="text-center sm:text-left">
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-gray-800 mb-2">
+            CareerConnect - WBS Progress Tracker
+          </h1>
+          <p class="text-gray-600">Work Breakdown Structure - Sistem Informasi Pencarian & Perekrutan Kerja</p>
+        </div>
       </div>
     </div>
 
-    <!-- WBS Checklist -->
-    <div class="space-y-6">
-
-      <!-- 1. Perencanaan -->
-      <div class="bg-pink-100 p-4 rounded-2xl shadow">
-        <h2 class="text-xl font-semibold text-pink-700 mb-2">1️⃣ Perencanaan (1 – 14 Februari 2026)</h2>
-        <p class="text-sm text-gray-700 italic mb-2">Durasi: 2 minggu — Output: Dokumen analisis kebutuhan & rancangan awal sistem</p>
-        <ul class="space-y-2">
-          <li><label><input type="checkbox" class="task" data-step="1"> Analisis kebutuhan sistem</label></li>
-          <li><label><input type="checkbox" class="task" data-step="1"> Studi kompetitor & benchmark</label></li>
-          <li><label><input type="checkbox" class="task" data-step="1"> Penyusunan dokumentasi teknis proyek</label></li>
-        </ul>
+    <!-- Progress -->
+    <div class="bg-white rounded-lg shadow-xl p-6 mb-8">
+      <div class="flex flex-col sm:flex-row justify-between items-center mb-4">
+        <h2 class="text-xl sm:text-2xl font-bold text-gray-800">
+          Progress Keseluruhan
+        </h2>
+        <span id="progress-text" class="text-2xl font-extrabold text-blue-600 mt-2 sm:mt-0">0%</span>
       </div>
-
-      <!-- 2. Desain UI/UX -->
-      <div class="bg-purple-100 p-4 rounded-2xl shadow">
-        <h2 class="text-xl font-semibold text-purple-700 mb-2">2️⃣ Desain UI/UX (15 – 28 Februari 2026)</h2>
-        <p class="text-sm text-gray-700 italic mb-2">Durasi: 2 minggu — Output: Desain UI/UX dan prototype siap dikembangkan</p>
-        <ul class="space-y-2">
-          <li><label><input type="checkbox" class="task" data-step="2"> Pembuatan wireframe & layout halaman</label></li>
-          <li><label><input type="checkbox" class="task" data-step="2"> Desain antarmuka dan elemen visual</label></li>
-          <li><label><input type="checkbox" class="task" data-step="2"> Pembuatan prototype interaktif untuk uji UX</label></li>
-        </ul>
+      <div class="w-full bg-gray-200 rounded-full h-4">
+        <div id="progress-bar" class="progress-bar bg-gradient-to-r from-blue-500 to-green-500 h-4 rounded-full" style="width: 0%"></div>
       </div>
-
-      <!-- 3. Pengembangan Frontend -->
-      <div class="bg-blue-100 p-4 rounded-2xl shadow">
-        <h2 class="text-xl font-semibold text-blue-700 mb-2">3️⃣ Pengembangan Frontend (1 – 21 Maret 2026)</h2>
-        <p class="text-sm text-gray-700 italic mb-2">Durasi: 3 minggu — Output: Halaman frontend berfungsi dengan baik</p>
-        <ul class="space-y-2">
-          <li><label><input type="checkbox" class="task" data-step="3"> Implementasi tampilan halaman utama</label></li>
-          <li><label><input type="checkbox" class="task" data-step="3"> Pembuatan dashboard & komponen interaktif</label></li>
-          <li><label><input type="checkbox" class="task" data-step="3"> Penerapan responsive design</label></li>
-        </ul>
-      </div>
-
-      <!-- 4. Pengembangan Backend -->
-      <div class="bg-green-100 p-4 rounded-2xl shadow">
-        <h2 class="text-xl font-semibold text-green-700 mb-2">4️⃣ Pengembangan Backend (22 Maret – 11 April 2026)</h2>
-        <p class="text-sm text-gray-700 italic mb-2">Durasi: 3 minggu — Output: Backend berfungsi dan terhubung ke frontend</p>
-        <ul class="space-y-2">
-          <li><label><input type="checkbox" class="task" data-step="4"> Pengembangan REST API menggunakan Laravel</label></li>
-          <li><label><input type="checkbox" class="task" data-step="4"> Implementasi autentikasi & notifikasi</label></li>
-          <li><label><input type="checkbox" class="task" data-step="4"> Integrasi backend dengan database</label></li>
-        </ul>
-      </div>
-
-      <!-- 5. Database & Hosting -->
-      <div class="bg-yellow-100 p-4 rounded-2xl shadow">
-        <h2 class="text-xl font-semibold text-yellow-700 mb-2">5️⃣ Database & Hosting (12 – 18 April 2026)</h2>
-        <p class="text-sm text-gray-700 italic mb-2">Durasi: 1 minggu — Output: Database terpasang dan sistem online</p>
-        <ul class="space-y-2">
-          <li><label><input type="checkbox" class="task" data-step="5"> Desain & normalisasi database MySQL</label></li>
-          <li><label><input type="checkbox" class="task" data-step="5"> Implementasi database & koneksi sistem</label></li>
-          <li><label><input type="checkbox" class="task" data-step="5"> Deployment ke VPS/Cloud hosting</label></li>
-        </ul>
-      </div>
-
-      <!-- 6. Testing & QA -->
-      <div class="bg-red-100 p-4 rounded-2xl shadow">
-        <h2 class="text-xl font-semibold text-red-700 mb-2">6️⃣ Testing & Quality Assurance (19 – 25 April 2026)</h2>
-        <p class="text-sm text-gray-700 italic mb-2">Durasi: 1 minggu — Output: Sistem lolos uji kualitas & siap digunakan</p>
-        <ul class="space-y-2">
-          <li><label><input type="checkbox" class="task" data-step="6"> Pelaksanaan unit testing</label></li>
-          <li><label><input type="checkbox" class="task" data-step="6"> Debugging hasil pengujian</label></li>
-          <li><label><input type="checkbox" class="task" data-step="6"> User Acceptance Test (UAT)</label></li>
-        </ul>
-      </div>
-
-      <!-- 7. Manajemen Proyek & Evaluasi -->
-      <div class="bg-orange-100 p-4 rounded-2xl shadow">
-        <h2 class="text-xl font-semibold text-orange-700 mb-2">7️⃣ Manajemen Proyek & Evaluasi (26 – 30 April 2026)</h2>
-        <p class="text-sm text-gray-700 italic mb-2">Durasi: 1 minggu — Output: Laporan akhir & dokumentasi proyek</p>
-        <ul class="space-y-2">
-          <li><label><input type="checkbox" class="task" data-step="7"> Koordinasi tim & evaluasi sprint</label></li>
-          <li><label><input type="checkbox" class="task" data-step="7"> Penyusunan laporan akhir proyek</label></li>
-          <li><label><input type="checkbox" class="task" data-step="7"> Dokumentasi hasil dan deliverables</label></li>
-        </ul>
-      </div>
-
-      <!-- 8. Pemeliharaan Sistem -->
-      <div class="bg-gray-100 p-4 rounded-2xl shadow">
-        <h2 class="text-xl font-semibold text-gray-700 mb-2">8️⃣ Pemeliharaan Sistem (Mei – Juli 2026)</h2>
-        <p class="text-sm text-gray-700 italic mb-2">Durasi: 3 bulan — Output: Sistem stabil & mendapat pembaruan rutin</p>
-        <ul class="space-y-2">
-          <li><label><input type="checkbox" class="task" data-step="8"> Monitoring performa sistem</label></li>
-          <li><label><input type="checkbox" class="task" data-step="8"> Dukungan teknis & perbaikan minor</label></li>
-          <li><label><input type="checkbox" class="task" data-step="8"> Update fitur & optimasi berkala</label></li>
-        </ul>
+      <div class="mt-2 text-sm text-gray-600 text-center sm:text-left">
+        <span id="completed-tasks">0</span> dari
+        <span id="total-tasks">0</span> tugas selesai
       </div>
     </div>
+
+    <!-- Tasks Container -->
+    <div id="tasks-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
   </div>
 
   <script>
-    const tasks = document.querySelectorAll('.task');
-    const progress = document.getElementById('progress');
+    // === Data WBS CareerConnect ===
+    const wbsData = [
+      {
+        id: 1,
+        title: "Perencanaan",
+        description: "Analisis kebutuhan sistem, studi kompetitor, dan dokumentasi teknis.",
+        subtasks: [
+          "Analisis kebutuhan pengguna (perusahaan & pencari kerja)",
+          "Studi kompetitor & benchmarking sistem serupa",
+          "Penyusunan dokumen analisis & rancangan awal sistem"
+        ],
+      },
+      {
+        id: 2,
+        title: "Desain UI/UX",
+        description: "Pembuatan wireframe, desain antarmuka, dan prototype interaktif.",
+        subtasks: [
+          "Desain wireframe dan sitemap halaman utama",
+          "Desain antarmuka (layout, warna, tipografi)",
+          "Pembuatan prototype interaktif untuk uji UX"
+        ],
+      },
+      {
+        id: 3,
+        title: "Pengembangan Frontend",
+        description: "Implementasi tampilan halaman utama, dashboard, dan komponen UI.",
+        subtasks: [
+          "Implementasi halaman utama & dashboard",
+          "Penerapan responsive design (Bootstrap/Tailwind)",
+          "Integrasi elemen interaktif dengan data dummy"
+        ],
+      },
+      {
+        id: 4,
+        title: "Pengembangan Backend",
+        description: "Pembuatan REST API, autentikasi, dan integrasi database menggunakan Laravel.",
+        subtasks: [
+          "Setup backend Laravel & koneksi MySQL",
+          "Implementasi autentikasi & sistem notifikasi",
+          "Integrasi REST API dengan frontend"
+        ],
+      },
+      {
+        id: 5,
+        title: "Database & Hosting",
+        description: "Desain, normalisasi, dan deployment ke VPS/Cloud.",
+        subtasks: [
+          "Desain & normalisasi database MySQL (3NF)",
+          "Implementasi database ke sistem",
+          "Deployment sistem ke server VPS/Cloud"
+        ],
+      },
+      {
+        id: 6,
+        title: "Testing & QA",
+        description: "Pelaksanaan pengujian sistem dan jaminan kualitas.",
+        subtasks: [
+          "Unit testing fitur utama",
+          "Integration testing frontend-backend",
+          "User Acceptance Test (UAT) bersama pengguna"
+        ],
+      },
+      {
+        id: 7,
+        title: "Manajemen Proyek & Evaluasi",
+        description: "Koordinasi tim dan penyusunan laporan akhir proyek.",
+        subtasks: [
+          "Koordinasi & rapat evaluasi sprint mingguan",
+          "Penyusunan laporan akhir proyek",
+          "Dokumentasi teknis & panduan pengguna"
+        ],
+      },
+      {
+        id: 8,
+        title: "Pemeliharaan Sistem",
+        description: "Pemeliharaan dan dukungan teknis pasca-implementasi (3 bulan).",
+        subtasks: [
+          "Monitoring performa sistem dan error log",
+          "Perbaikan bug & pembaruan rutin",
+          "Optimasi & pengembangan fitur lanjutan"
+        ],
+      },
+    ];
 
-    function updateProgress() {
-      const checked = document.querySelectorAll('.task:checked').length;
-      const total = tasks.length;
-      const percent = Math.round((checked / total) * 100);
-      progress.style.width = percent + "%";
-      progress.textContent = percent + "%";
+    // === State dan Logika ===
+    let taskStates = {};
 
-      const status = Array.from(tasks).map(task => task.checked);
-      localStorage.setItem("wbsStatus", JSON.stringify(status));
-      validateSteps();
-    }
-
-    function validateSteps() {
-      const steps = [...new Set(Array.from(tasks).map(t => t.dataset.step))];
-      steps.forEach(step => {
-        const stepTasks = Array.from(tasks).filter(t => t.dataset.step === step);
-        const allChecked = stepTasks.every(t => t.checked);
-        const nextStep = String(Number(step) + 1);
-        const nextTasks = Array.from(tasks).filter(t => t.dataset.step === nextStep);
-        nextTasks.forEach(t => t.disabled = !allChecked);
+    function initializeTaskStates() {
+      wbsData.forEach(task => {
+        taskStates[task.id] = {
+          subtasksCompleted: new Array(task.subtasks.length).fill(false),
+        };
       });
     }
 
-    window.addEventListener("load", () => {
-      const saved = JSON.parse(localStorage.getItem("wbsStatus")) || [];
-      tasks.forEach((task, i) => task.checked = saved[i] || false);
-      updateProgress();
-    });
+    function calculateProgress() {
+      const totalSubtasks = wbsData.reduce((sum, task) => sum + task.subtasks.length, 0);
+      const completedSubtasks = Object.values(taskStates).reduce(
+        (sum, state) => sum + state.subtasksCompleted.filter(Boolean).length,
+        0
+      );
+      const percent = totalSubtasks > 0 ? Math.round((completedSubtasks / totalSubtasks) * 100) : 0;
 
-    tasks.forEach(task => task.addEventListener('change', updateProgress));
+      document.getElementById("progress-bar").style.width = percent + "%";
+      document.getElementById("progress-text").textContent = percent + "%";
+      document.getElementById("completed-tasks").textContent = completedSubtasks;
+      document.getElementById("total-tasks").textContent = totalSubtasks;
+    }
+
+    function isTaskUnlocked(taskId) {
+      if (taskId === 1) return true;
+      for (let i = 1; i < taskId; i++) {
+        if (!taskStates[i].subtasksCompleted.every(Boolean)) return false;
+      }
+      return true;
+    }
+
+    function handleSubtaskChange(taskId, subtaskIndex, checkbox) {
+      taskStates[taskId].subtasksCompleted[subtaskIndex] = checkbox.checked;
+      renderTasks();
+      calculateProgress();
+    }
+
+    function renderTasks() {
+      const container = document.getElementById("tasks-container");
+      container.innerHTML = "";
+
+      wbsData.forEach(task => {
+        const isUnlocked = isTaskUnlocked(task.id);
+        const state = taskStates[task.id];
+        const completed = state.subtasksCompleted.every(Boolean);
+        const progressPercent = (state.subtasksCompleted.filter(Boolean).length / task.subtasks.length) * 100;
+
+        let cardClass = "bg-white ";
+        if (completed) cardClass += "task-completed";
+        else if (isUnlocked) cardClass += "task-active";
+        else cardClass += "task-locked task-disabled";
+
+        const taskDiv = document.createElement("div");
+        taskDiv.className = `rounded-lg shadow-xl p-6 transition-all duration-300 transform hover:scale-105 ${cardClass}`;
+        taskDiv.innerHTML = `
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-xl font-bold">${task.title}</h3>
+          </div>
+          <p class="text-sm opacity-90 mb-4">${task.description}</p>
+          <div class="w-full bg-gray-200 rounded-full h-2 mb-4">
+            <div class="bg-blue-300 h-2 rounded-full transition-all duration-300" style="width:${progressPercent}%"></div>
+          </div>
+          <div class="space-y-3">
+            ${task.subtasks.map((st, idx) => `
+              <div class="flex items-start space-x-3">
+                <input type="checkbox" id="subtask-${task.id}-${idx}" class="mt-1 h-4 w-4 rounded border-gray-300 focus:ring-blue-500 bg-gray-600"
+                  ${state.subtasksCompleted[idx] ? "checked" : ""} ${isUnlocked ? "" : "disabled"}
+                  onchange="handleSubtaskChange(${task.id}, ${idx}, this)">
+                <label for="subtask-${task.id}-${idx}" class="text-sm cursor-pointer ${state.subtasksCompleted[idx] ? "line-through" : ""}">
+                  ${st}
+                </label>
+              </div>
+            `).join("")}
+          </div>
+        `;
+        container.appendChild(taskDiv);
+      });
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      initializeTaskStates();
+      renderTasks();
+      calculateProgress();
+    });
   </script>
 </body>
 </html>
